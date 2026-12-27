@@ -1,0 +1,357 @@
+/* Day 4 polish: floating numbers, status badges, sound toggles, victory screen */
+
+.battle {
+  padding-top: 6vh; /* room for the sound toggles */
+}
+
+.battle .box {
+  position: relative;
+}
+
+/* --- Idle motion + status effects ------------------------------------- */
+
+.sprite {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-1.2vh);
+  }
+}
+
+.boss.enraged {
+  border-color: #e5533d;
+  animation: rage 1s ease-in-out infinite alternate;
+}
+
+.boss.enraged .sprite {
+  animation: bob 0.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 1.5vh #e5533d);
+}
+
+@keyframes rage {
+  from {
+    box-shadow: 0 0 0 4px rgba(229, 83, 61, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 9px rgba(229, 83, 61, 0.15);
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 1.7em; /* keeps the layout from jumping when a badge appears */
+}
+
+.badge {
+  padding: 0 0.5em;
+  border: 2px solid;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+.badge-down {
+  color: #ccc;
+  border-color: #888;
+  background: #333;
+}
+
+.badge-low {
+  color: #15152b;
+  border-color: #f6c85f;
+  background: #f6c85f;
+  animation: blink 0.8s steps(2) infinite;
+}
+
+.badge-rage {
+  color: #fff;
+  border-color: #fff7dd;
+  background: #e5533d;
+  animation: blink 0.6s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* --- Floating numbers + hit flash ------------------------------------- */
+
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  animation: flash 0.45s ease-out forwards;
+}
+
+.flash-damage {
+  background: rgba(229, 83, 61, 0.55);
+}
+
+.flash-heal {
+  background: rgba(80, 220, 120, 0.45);
+}
+
+.flash-stamina {
+  background: rgba(77, 141, 246, 0.45);
+}
+
+@keyframes flash {
+  to {
+    opacity: 0;
+  }
+}
+
+.float {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  font-size: 1.8em;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+  animation: rise 1.3s ease-out forwards;
+}
+
+.float.big {
+  font-size: 3em;
+}
+
+.boss .float {
+  font-size: 3em;
+}
+
+.boss .float.big {
+  font-size: 4.5em;
+}
+
+.float-damage {
+  color: #ff6b57;
+}
+
+.float-heal {
+  color: #6dff9c;
+}
+
+.float-stamina {
+  color: #8fbdff;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -10%) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -180%) scale(1);
+  }
+}
+
+/* --- Sound toggles ------------------------------------------------------ */
+
+.sound-toggles {
+  position: fixed;
+  top: 1vh;
+  right: 1.2vw;
+  z-index: 40;
+  display: flex;
+  gap: 0.6vw;
+  font-size: clamp(12px, 1.8vh, 20px);
+}
+
+.sound-toggles button {
+  padding: 0.4em 0.8em;
+  border: 3px solid #fff7dd;
+  border-radius: 8px;
+  background: #2b2b5c;
+  color: #fff7dd;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-toggles .music-credits-link {
+  align-self: center;
+  color: #f6c85f;
+  font-size: 0.75em;
+  white-space: nowrap;
+}
+
+.sound-toggles button[aria-pressed='true'] {
+  opacity: 0.65;
+}
+
+.sound-toggles button:focus {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+  background: #f6c85f;
+  color: #15152b;
+}
+
+/* --- Victory / defeat screen ------------------------------------------- */
+
+.end {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(10, 10, 25, 0.93);
+  color: #fff7dd;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(13px, 2.2vh, 24px);
+  animation: end-in 0.5s ease 0.9s both; /* let the final hit land first */
+}
+
+@keyframes end-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.end-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1vh;
+  justify-items: center;
+  max-width: 70vw;
+  max-height: 92vh;
+  overflow: auto;
+  text-align: center;
+}
+
+.end-card p {
+  margin: 0;
+}
+
+.end h1,
+.end h2 {
+  margin: 0;
+  color: #f6c85f;
+}
+
+.end-eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.merry {
+  font-size: clamp(28px, 7vh, 84px);
+  text-shadow: 0 0 1.5vh #e5533d, 0 0 3vh #f6c85f;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.end-line {
+  font-style: italic;
+}
+
+.end-stats {
+  opacity: 0.8;
+}
+
+.music-credit {
+  max-width: 90%;
+  font-size: 0.65em;
+  opacity: 0.75;
+}
+
+.music-credit a {
+  color: #f6c85f;
+}
+
+.loot {
+  display: grid;
+  gap: 0.6vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loot li {
+  padding: 0.4vh 1.2vw;
+  border: 2px solid #f6c85f;
+  border-radius: 6px;
+  background: #2b2b5c;
+  animation: loot-in 0.5s ease both;
+}
+
+@keyframes loot-in {
+  from {
+    opacity: 0;
+    transform: translateY(2vh) scale(0.9);
+  }
+}
+
+.flake {
+  position: absolute;
+  top: -8vh;
+  z-index: 1;
+  font-size: 4vh;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+.end button {
+  padding: 1vh 3vw;
+  border: 3px solid #fff7dd;
+  border-radius: 8px;
+  background: #2b2b5c;
+  color: #fff7dd;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.end button:focus {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+  background: #f6c85f;
+  color: #15152b;
+}
+
+.end button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite,
+  .boss.enraged,
+  .boss.enraged .sprite,
+  .merry,
+  .flake {
+    animation: none;
+  }
+}

@@ -1,0 +1,163 @@
+/* One-screen TV layout: boss, dialogue, party, moves */
+#root {
+  width: 100%;
+  border: 0;
+}
+
+.battle {
+  height: 100vh;
+  overflow: auto;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  grid-gap: 1.2vh;
+  padding: 2vh 3vw;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(13px, 2.2vh, 24px);
+}
+
+.box {
+  border: 3px solid #fff7dd;
+  border-radius: 8px;
+  background: #15152b;
+  padding: 1vh 1vw;
+}
+
+.battle h1,
+.battle h2 {
+  margin: 0;
+  color: #f6c85f;
+  font-size: 1.3em;
+}
+
+.boss {
+  display: grid;
+  place-content: center;
+  min-height: 0;
+}
+
+.sprite {
+  display: grid;
+  place-items: center;
+  font-size: 14vh;
+  line-height: 1.1;
+}
+
+.sprite img,
+.portrait img {
+  height: 1em;
+  image-rendering: pixelated;
+}
+
+.dialogue {
+  min-height: 5.5em;
+  text-align: left;
+}
+
+.party,
+.controls {
+  display: grid;
+  grid-gap: 1vh 1vw;
+}
+
+.party {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hero.active {
+  border-color: #f6c85f;
+  box-shadow: 0 0 0 4px #f6c85f;
+}
+
+.hero.down {
+  opacity: 0.45;
+}
+
+.portrait {
+  font-size: 5vh;
+}
+
+.target-avatar {
+  display: inline-grid;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  place-items: center;
+  vertical-align: middle;
+  font-size: 1.5em;
+}
+
+.target-avatar img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  grid-gap: 6px;
+  align-items: center;
+  font-size: 0.85em;
+}
+
+.boss .bar-row {
+  width: 50vw;
+}
+
+.bar {
+  height: 1.6vh;
+  background: #000;
+  border: 1px solid #fff7dd;
+}
+
+.bar div {
+  height: 100%;
+  transition: width 0.5s;
+}
+
+.bar-hp div {
+  background: #e5533d;
+}
+
+.bar-stamina div {
+  background: #4d8df6;
+}
+
+.controls {
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  min-height: 22vh;
+}
+
+.controls h2,
+.controls .wide {
+  grid-column: 1 / -1;
+}
+
+.controls button {
+  display: grid;
+  padding: 1vh 1vw;
+  border: 3px solid #fff7dd;
+  border-radius: 8px;
+  background: #2b2b5c;
+  color: #fff7dd;
+  cursor: pointer;
+}
+
+.battle button:focus,
+.panel button:focus,
+.panel a:focus {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+}
+
+.controls button:focus {
+  background: #f6c85f;
+  color: #15152b;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
