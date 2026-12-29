@@ -1,10 +1,107 @@
-# Portfolio Game Template - TODO
+# Christmas Game — Project TODO
 
-## Goals
-- Prepare the public version of the game for a portfolio.
-- Modularize the project so other people can adapt it into their own games.
-  - make it non technical so users can just use the web app to achieve a custom game feel 
-- fix deployment
+This checklist tracks the goal of a complete, ready-to-play game that people can customize in the browser and on their phones without forking the repository or editing code. The app already has a playable four-hero battle, couch and phone-controller modes, and a GitHub Pages deployment.
 
-## Progress
-[x] fix deployment
+## 1. Define the player and host flows
+
+- [ ] Support a party of up to five playable characters. Decide whether “five players” means five phone-connected players in addition to the host, or five total including anyone playing from the host screen.
+- [ ] Document the normal flow: host opens a room; each player joins on a phone; each joined player selects a class and configures their character and moves; host starts the battle.
+- [ ] Document the preset flow: host selects a party composition before players join; players claim or are assigned its characters; decide whether players may personalize a preset character and which fields are locked.
+- [ ] Decide how a preset composition adapts to different party sizes, including what happens to unclaimed character slots and whether the host can fill them locally.
+- [ ] Define the first supported customization scope: character identity and appearance, class, available/custom moves, boss, story text, audio, and visual theme. Prioritize a useful first version rather than requiring every option at once.
+- [ ] Keep customization nontechnical: users should not need to fork the repository or edit source code, configuration files, or JSON.
+- [ ] Decide which data is saved only on the creating browser, which data is sent to phones for a live game, and how custom games or presets can be shared with another host. The current app is static and has no backend.
+- [ ] Define observable completion criteria for creating a game, joining on phones, starting and finishing a battle, and saving/reusing a custom party.
+
+## 2. Finish the game experience (release essentials)
+
+### Game content and balance
+
+- [ ] Finalize the built-in starter characters, classes, moves, and boss so the game is enjoyable immediately without any setup or customization.
+- [ ] Finalize the boss identity, intro/reaction/defeat dialogue, victory message, and loot so the full battle has a consistent tone.
+- [ ] Review move names, descriptions, targets, stamina costs, and damage/healing values for clarity and balance.
+- [ ] Balance and test battles with party sizes from one through five, including how the boss turn and victory/defeat conditions behave at each size.
+- [ ] Play through multiple full battles, including at least one victory and one defeat; adjust boss health, attacks, and party values if outcomes feel too short, too long, or unfair.
+- [ ] Confirm the battle communicates whose turn it is, what each move does, why a move cannot be used, and what happened after every action.
+- [ ] Ensure the phone controller shows enough battle context (such as boss health, party status, turn, and action feedback) for a player to make a choice without watching the host screen.
+
+### Reliability and recovery
+
+- [ ] Exercise the complete lobby-to-battle flow in host, local couch, and phone-controller modes, including joining, claiming/releasing a character, choosing moves, and replaying.
+- [ ] Verify player setup works when phones join at different times and that no two players can control the same character or party slot.
+- [ ] Test phone disconnect, reconnect, page refresh, duplicate room-code collision, and host close/reload behavior; make the user-facing recovery path clear.
+- [ ] Decide whether a host refresh should restore an in-progress battle. The current game is held in React state and refresh loses it; implement and test recovery if that is required for the intended play session.
+- [ ] Verify invalid, stale, unaffordable, and out-of-turn controller actions are rejected without desynchronizing the host and phones.
+- [ ] Test room creation and joining on the actual Wi-Fi/network setup intended for play. Document that PeerJS/WebRTC depends on an external signaling service and may not work across restricted or guest networks.
+- [ ] Make connection and audio failures visible and actionable; verify couch play still works when phone networking is unavailable.
+
+### Presentation, accessibility, and devices
+
+- [ ] Review the full game on a large display and on narrow phone screens; fix clipped content, tiny text, and awkward scrolling.
+- [ ] Test keyboard arrows and Enter, touch controls, and the intended TV remote. Ensure every essential action can be completed without a mouse.
+- [ ] Check contrast, focus visibility, control labels, and screen-reader names for interactive controls.
+- [ ] Respect reduced-motion preferences or provide a way to reduce intense effects; verify shake and animation effects do not obscure important feedback.
+- [ ] Test on the oldest practical target browser/device, especially the planned TV or laptop-to-TV setup, and record any limitations.
+- [ ] Confirm audio starts only after an allowed user gesture, mute controls behave as labeled, and missing/blocked media does not break play.
+- [ ] Verify all bundled images and audio load in the production build and have appropriate attribution and redistribution rights; update the in-game credits and `public/music-credits.txt` as needed.
+
+## 3. Make the public release dependable
+
+- [x] Fix the GitHub Pages deployment.
+- [ ] Verify the deployed site at the repository’s actual GitHub Pages URL, including its `/Christmas-Game-Public/` base path, after each release build.
+- [ ] Smoke-test host, couch, and controller URLs from the deployed site (including query parameters and the QR-code destination).
+- [ ] Check the browser console and network requests for production-only errors, missing assets, or incorrect asset paths.
+- [ ] Add or confirm a clear loading/connection/error state for the lobby and phone controller instead of leaving users unsure what is happening.
+- [ ] Review the README setup, play-mode instructions, customization pointers, and known limitations against the current app.
+- [ ] Reconcile the original brief in `docs/SPEC.md` with what is actually implemented; label deferred ideas so the brief does not promise unsupported behavior.
+- [ ] Keep `docs/ARCHITECTURE.md` and `docs/NOTES.md` accurate as behavior and decisions change.
+- [ ] Run `npm test`, `npm run lint`, and `npm run build`; resolve failures and record the result of the final device test in `docs/NOTES.md`.
+- [ ] Review the repository’s current files and full Git history for media licensing/attribution concerns before making the portfolio repository public. Removing a file now does not remove it from prior commits.
+
+## 4. Create characters, classes, moves, and party presets in-app
+
+### Player character setup on phones
+
+- [ ] After a player joins, show a clear character-setup flow on that player's phone before the host starts the battle.
+- [ ] Let players choose from built-in classes with their associated premade moves and explain each class's play style and move effects in plain language.
+- [ ] Let players create a custom character and class, choosing from supported options such as name, appearance, stats, and moves.
+- [ ] Provide a guided custom-move builder using supported move effects, targets, power, and resource costs; do not allow user-entered code or executable scripts.
+- [ ] Validate custom content with understandable messages and safe limits so invalid values cannot break or unfairly trivialize a battle.
+- [ ] Let players review and confirm their build, and make it clear when a change is no longer allowed because the host has started the battle.
+- [ ] Make character setup usable on common phone sizes, with touch-friendly controls and no requirement to use the host screen for routine choices.
+
+### Host-selected and leader-created party presets
+
+- [ ] Let the host choose a built-in party composition before players join, with suitable compositions for the supported party sizes.
+- [ ] Implement the preset join behavior decided in section 1: character claiming/assignment, personalization permissions, and handling of unfilled slots.
+- [ ] Let the party leader/host build a custom composition from characters, classes, and moves, then save it as a reusable preset.
+- [ ] Provide a clear way to name, review, edit, duplicate, and delete custom presets, with confirmation before destructive actions.
+- [ ] Preview the selected composition and flag missing, duplicate, invalid, or unsuitable characters before the host starts.
+
+### Saving, sharing, and game-data integration
+
+- [ ] Choose a browser-friendly save and sharing approach that fits a static site; users must not need a developer workflow to reuse their creations.
+- [ ] Save and reopen custom characters and party presets on the same browser, with clear handling when storage is unavailable or saved data is invalid.
+- [ ] Implement the chosen way to move a custom game/preset to another host (for example, a downloadable file or shareable code) and explain its limits.
+- [ ] Send the host-approved party and game configuration to connected phones; keep the host authoritative for battle rules and validate all received configuration and actions.
+- [ ] Update the content model and game-data boundary so built-in and user-created content use the same validated battle engine rather than duplicated rules.
+- [ ] Replace the current fixed four-hero assumptions with support for up to five party characters across types, turn order, reducer, UI, room validation, and controller protocol.
+- [ ] Add focused tests for built-in class selection, custom character/move validation, party-size boundaries, preset assignment, and networked setup.
+- [ ] Test the complete creation flow with someone unfamiliar with the codebase: they can join, build a character, play, and later reuse a saved creation without developer help.
+- [ ] Document the in-app creation, preset, save, and sharing workflows and their limits.
+
+## 5. Optional improvements (only if they support the chosen goals)
+
+- [ ] Add automated browser-level checks for the highest-risk host/controller flows if manual device testing is not enough.
+- [ ] Improve reconnection or add a clearer fallback when PeerJS/WebRTC is unavailable.
+- [ ] Add additional battles, themes, or content packs after the first complete game and customization scope are stable.
+
+## Release sign-off
+
+- [ ] A new player can understand how to start and finish a battle without instructions from the developer.
+- [ ] A host can start a ready-made game or party composition, and players can join on phones and complete the intended setup flow.
+- [ ] The game supports the agreed maximum of five playable party members and has been tested at smaller party sizes.
+- [ ] The host, couch, and intended phone-controller setup have been tested on real devices, with known limitations documented.
+- [ ] Players can create custom characters/classes/moves and the leader can save and reuse a custom party preset without editing code.
+- [ ] The deployed GitHub Pages build works at its project URL, and tests, lint, and production build pass.
+- [ ] Public-facing content, bundled media rights, credits, and project documentation have been reviewed.
