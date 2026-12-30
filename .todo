@@ -28,6 +28,7 @@ This checklist tracks the goal of a complete, ready-to-play game that people can
 ### Reliability and recovery
 
 - [ ] Exercise the complete lobby-to-battle flow in host, local couch, and phone-controller modes, including joining, claiming/releasing a character, choosing moves, and replaying.
+- [ ] Give the battle its own browser-history entry so Back (or a clear in-app back action) returns to the host lobby/setup if the battle starts early, without refreshing; preserve the room/setup state and make leaving an active battle intentional.
 - [ ] Verify player setup works when phones join at different times and that no two players can control the same character or party slot.
 - [ ] Test phone disconnect, reconnect, page refresh, duplicate room-code collision, and host close/reload behavior; make the user-facing recovery path clear.
 - [ ] Decide whether a host refresh should restore an in-progress battle. The current game is held in React state and refresh loses it; implement and test recovery if that is required for the intended play session.
