@@ -1,5 +1,5 @@
 import { QRCodeSVG } from 'qrcode.react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { audioManager } from '../audio/audioManager'
 import { gameData } from '../data/gameData'
 import { qrPointsAtLocalhost } from '../net/room'
@@ -8,9 +8,14 @@ import { LocalCouchScreen } from './LocalCouchScreen'
 import { SoundToggles } from './SoundToggles'
 import './lobby.css'
 
-export function HostScreen() {
+interface HostScreenProps {
+  battlePage: boolean
+  onStartBattle: () => void
+  onReturnToLobby: () => void
+}
+
+export function HostScreen({ battlePage, onStartBattle, onReturnToLobby }: HostScreenProps) {
   const room = useHostRoom()
-  const [started, setStarted] = useState(false)
   const panel = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -19,14 +24,14 @@ export function HostScreen() {
   }, [])
 
   useEffect(() => {
-    if (started) return undefined
+    if (battlePage) return undefined
     return audioManager.installAutoUnlock()
-  }, [started])
+  }, [battlePage])
 
   // Focus Start Battle once so the TV remote has somewhere to be
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>('button')?.focus()
-  }, [started])
+  }, [battlePage])
 
   // Arrow keys move between the two big buttons
   useEffect(() => {
@@ -42,12 +47,21 @@ export function HostScreen() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  if (started) return <LocalCouchScreen room={room} autoStart />
+  if (battlePage) {
+    return (
+      <LocalCouchScreen
+        room={room}
+        battlePage
+        onStartBattle={onStartBattle}
+        onReturnToLobby={onReturnToLobby}
+      />
+    )
+  }
 
   function start() {
     audioManager.unlock()
     audioManager.play('click')
-    setStarted(true)
+    onStartBattle()
   }
 
   return (

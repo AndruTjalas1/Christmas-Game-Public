@@ -42,11 +42,17 @@ function navButtons(root: HTMLElement | null): HTMLButtonElement[] {
 interface LocalCouchScreenProps {
   /** TV Host mode: heroes claimed by a phone are played from that phone */
   room?: HostRoom
-  /** Skip the title panel (the host lobby already had a Start Battle button) */
-  autoStart?: boolean
+  battlePage: boolean
+  onStartBattle: () => void
+  onReturnToLobby: () => void
 }
 
-export function LocalCouchScreen({ room, autoStart = false }: LocalCouchScreenProps) {
+export function LocalCouchScreen({
+  room,
+  battlePage,
+  onStartBattle,
+  onReturnToLobby,
+}: LocalCouchScreenProps) {
   const [state, dispatch] = useReducer(reducer, gameData, createInitialState)
   /** An ally heal that is waiting for a target */
   const [pending, setPending] = useState<Move | null>(null)
@@ -84,8 +90,9 @@ export function LocalCouchScreen({ room, autoStart = false }: LocalCouchScreenPr
   )
 
   useEffect(() => {
-    if (autoStart && state.phase === 'lobby') dispatch({ type: 'START' })
-  }, [autoStart, state.phase])
+    if (battlePage && state.phase === 'lobby') dispatch({ type: 'START' })
+    if (!battlePage && state.phase !== 'lobby') dispatch({ type: 'RESET' })
+  }, [battlePage, state.phase])
 
   // The boss acts on its own after a short pause
   useEffect(() => {
@@ -126,6 +133,7 @@ export function LocalCouchScreen({ room, autoStart = false }: LocalCouchScreenPr
   function start() {
     audioManager.unlock()
     audioManager.play('click')
+    onStartBattle()
     dispatch({ type: 'START' })
   }
 
@@ -261,6 +269,9 @@ export function LocalCouchScreen({ room, autoStart = false }: LocalCouchScreenPr
               ))}
             </>
           )}
+          <button className="wide" type="button" onClick={onReturnToLobby}>
+            Back to Lobby
+          </button>
         </div>
       </main>
 
