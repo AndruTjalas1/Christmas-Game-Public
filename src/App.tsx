@@ -2,7 +2,6 @@ import './App.css'
 import { useEffect, useState } from 'react'
 import { ControllerScreen } from './components/ControllerScreen'
 import { HostScreen } from './components/HostScreen'
-import { LocalCouchScreen } from './components/LocalCouchScreen'
 
 function App() {
   const [battlePage, setBattlePage] = useState(
@@ -10,7 +9,6 @@ function App() {
   )
   const params = new URLSearchParams(window.location.search)
   const role = params.get('role')
-  const mode = params.get('mode')
 
   useEffect(() => {
     function syncBattlePage() {
@@ -44,16 +42,6 @@ function App() {
 
   if (role === 'controller') {
     return <ControllerScreen roomCode={params.get('room') ?? ''} />
-  }
-
-  if (mode === 'couch') {
-    return (
-      <LocalCouchScreen
-        battlePage={battlePage}
-        onStartBattle={startBattlePage}
-        onReturnToLobby={returnToLobby}
-      />
-    )
   }
 
   return (

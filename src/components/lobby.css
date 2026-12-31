@@ -4,6 +4,15 @@
   width: min(960px, 100%);
 }
 
+.lobby .actions {
+  display: flex;
+  justify-content: center;
+}
+
+.lobby .actions button {
+  width: min(100%, 320px);
+}
+
 .lobby h1 {
   margin: 0 0 16px;
 }

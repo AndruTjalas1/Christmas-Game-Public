@@ -4,7 +4,7 @@ import { audioManager } from '../audio/audioManager'
 import { gameData } from '../data/gameData'
 import { qrPointsAtLocalhost } from '../net/room'
 import { useHostRoom } from '../net/useRoomSync'
-import { LocalCouchScreen } from './LocalCouchScreen'
+import { BattleScreen } from './BattleScreen'
 import { SoundToggles } from './SoundToggles'
 import './lobby.css'
 
@@ -49,7 +49,7 @@ export function HostScreen({ battlePage, onStartBattle, onReturnToLobby }: HostS
 
   if (battlePage) {
     return (
-      <LocalCouchScreen
+      <BattleScreen
         room={room}
         battlePage
         onStartBattle={onStartBattle}
@@ -73,7 +73,7 @@ export function HostScreen({ battlePage, onStartBattle, onReturnToLobby }: HostS
 
         {room.status === 'error' ? (
           <p className="lobby-note">
-            Can&rsquo;t reach the matchmaking server. Retrying… Play on This Screen still works.
+            Can&rsquo;t reach the matchmaking server. Retrying… You can still play from this screen.
           </p>
         ) : room.status === 'starting' ? (
           <p className="lobby-note">Opening room…</p>
@@ -131,7 +131,6 @@ export function HostScreen({ battlePage, onStartBattle, onReturnToLobby }: HostS
 
         <div className="actions">
           <button type="button" onClick={start}>Start Battle</button>
-          <a className="primary-button" href="?mode=couch">Play on This Screen</a>
         </div>
       </section>
     </main>

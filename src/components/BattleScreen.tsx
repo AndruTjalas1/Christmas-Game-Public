@@ -39,7 +39,7 @@ function navButtons(root: HTMLElement | null): HTMLButtonElement[] {
   ]
 }
 
-interface LocalCouchScreenProps {
+interface BattleScreenProps {
   /** TV Host mode: heroes claimed by a phone are played from that phone */
   room?: HostRoom
   battlePage: boolean
@@ -47,12 +47,12 @@ interface LocalCouchScreenProps {
   onReturnToLobby: () => void
 }
 
-export function LocalCouchScreen({
+export function BattleScreen({
   room,
   battlePage,
   onStartBattle,
   onReturnToLobby,
-}: LocalCouchScreenProps) {
+}: BattleScreenProps) {
   const [state, dispatch] = useReducer(reducer, gameData, createInitialState)
   /** An ally heal that is waiting for a target */
   const [pending, setPending] = useState<Move | null>(null)
