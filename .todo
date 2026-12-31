@@ -1,6 +1,6 @@
 # Christmas Game — Project TODO
 
-This checklist tracks the goal of a complete, ready-to-play game that people can customize in the browser and on their phones without forking the repository or editing code. The app already has a playable four-hero battle, couch and phone-controller modes, and a GitHub Pages deployment.
+This checklist tracks the goal of a complete, ready-to-play game that people can customize in the browser and on their phones without forking the repository or editing code. The app already has a playable four-hero battle, a host screen with optional phone controllers, and a GitHub Pages deployment.
 
 ## 1. Define the player and host flows
 
@@ -27,14 +27,14 @@ This checklist tracks the goal of a complete, ready-to-play game that people can
 
 ### Reliability and recovery
 
-- [ ] Exercise the complete lobby-to-battle flow in host, local couch, and phone-controller modes, including joining, claiming/releasing a character, choosing moves, and replaying.
+- [ ] Exercise the complete host lobby-to-battle flow with and without phone controllers, including joining, claiming/releasing a character, choosing moves, and replaying.
 - [x] Give the battle its own browser-history entry so Back (or a clear in-app back action) returns to the host lobby/setup if the battle starts early, without refreshing; preserve the room/setup state and make leaving an active battle intentional.
 - [ ] Verify player setup works when phones join at different times and that no two players can control the same character or party slot.
 - [ ] Test phone disconnect, reconnect, page refresh, duplicate room-code collision, and host close/reload behavior; make the user-facing recovery path clear.
 - [ ] Decide whether a host refresh should restore an in-progress battle. The current game is held in React state and refresh loses it; implement and test recovery if that is required for the intended play session.
 - [ ] Verify invalid, stale, unaffordable, and out-of-turn controller actions are rejected without desynchronizing the host and phones.
 - [ ] Test room creation and joining on the actual Wi-Fi/network setup intended for play. Document that PeerJS/WebRTC depends on an external signaling service and may not work across restricted or guest networks.
-- [ ] Make connection and audio failures visible and actionable; verify couch play still works when phone networking is unavailable.
+- [ ] Make connection and audio failures visible and actionable; verify host-screen play still works when phone networking is unavailable.
 
 ### Presentation, accessibility, and devices
 
@@ -50,7 +50,7 @@ This checklist tracks the goal of a complete, ready-to-play game that people can
 
 - [x] Fix the GitHub Pages deployment.
 - [ ] Verify the deployed site at the repository’s actual GitHub Pages URL, including its `/Christmas-Game-Public/` base path, after each release build.
-- [ ] Smoke-test host, couch, and controller URLs from the deployed site (including query parameters and the QR-code destination).
+- [ ] Smoke-test host and controller URLs from the deployed site (including query parameters and the QR-code destination).
 - [ ] Check the browser console and network requests for production-only errors, missing assets, or incorrect asset paths.
 - [ ] Add or confirm a clear loading/connection/error state for the lobby and phone controller instead of leaving users unsure what is happening.
 - [ ] Review the README setup, play-mode instructions, customization pointers, and known limitations against the current app.
@@ -102,7 +102,7 @@ This checklist tracks the goal of a complete, ready-to-play game that people can
 - [ ] A new player can understand how to start and finish a battle without instructions from the developer.
 - [ ] A host can start a ready-made game or party composition, and players can join on phones and complete the intended setup flow.
 - [ ] The game supports the agreed maximum of five playable party members and has been tested at smaller party sizes.
-- [ ] The host, couch, and intended phone-controller setup have been tested on real devices, with known limitations documented.
+- [ ] The host and intended phone-controller setup have been tested on real devices, with known limitations documented.
 - [ ] Players can create custom characters/classes/moves and the leader can save and reuse a custom party preset without editing code.
 - [ ] The deployed GitHub Pages build works at its project URL, and tests, lint, and production build pass.
 - [ ] Public-facing content, bundled media rights, credits, and project documentation have been reviewed.
