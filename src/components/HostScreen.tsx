@@ -89,9 +89,9 @@ export function HostScreen({ battlePage, onStartBattle, onReturnToLobby }: HostS
               <QRCodeSVG value={room.joinUrl} size={220} level="M" />
             </div>
             <div className="join-info">
-              <p>Scan with your phone camera, or open</p>
-              <p className="join-url">{room.joinUrl.replace(/^https?:\/\//, '').split('?')[0]}</p>
-              <p>and enter room code</p>
+              <p>Scan with your phone camera, or type the full controller URL:</p>
+              <p className="join-url">{room.joinUrl}</p>
+              <p>Room code (also included in the URL):</p>
               <p className="room-code">{room.roomCode}</p>
             </div>
           </div>
