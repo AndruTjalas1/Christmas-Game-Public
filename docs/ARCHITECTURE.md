@@ -4,7 +4,7 @@ This document describes the current implementation. For install and run commands
 
 ## At a glance
 
-The app is a client-side Vite/React application. The TV/computer runs the authoritative battle state. A phone can connect to that host with PeerJS/WebRTC and send character selections and move choices. In couch mode, all choices are made on the host screen and no room connection is needed.
+The app is a client-side Vite/React application. The TV/computer runs the authoritative battle state. A phone can connect to that host with PeerJS/WebRTC and send character selections and move choices. Characters without a connected phone are controlled from the host screen.
 
 The main boundaries are:
 
@@ -19,7 +19,6 @@ The main boundaries are:
 `src/main.tsx` mounts the React application. `src/App.tsx` reads the URL query:
 
 - `role=controller` renders the phone controller. Without a valid four-letter room code, the controller shows a room-code entry form.
-- `mode=couch` renders a standalone local couch game.
 - With neither parameter, the app renders the host lobby.
 
 The host lobby creates a room and shows its join QR code. Starting from that lobby enters the battle view with the room still attached; phone-claimed characters are controlled by their phones, and the other characters remain playable on the host.
@@ -47,7 +46,7 @@ The reducer owns game rules and log/event state. It does not own timers, sound p
 
 ### Battle presentation
 
-`src/components/LocalCouchScreen.tsx` owns the React reducer instance, local move controls, boss-turn delay, and subscriptions to host-room moves. It renders the boss, dialogue, party, controls, and end overlay.
+`src/components/BattleScreen.tsx` owns the React reducer instance, host move controls, boss-turn delay, and subscriptions to host-room moves. It renders the boss, dialogue, party, controls, and end overlay.
 
 `src/hooks/useBattleFeedback.ts` observes reducer events and phase changes to play sounds, show floating feedback, shake the battle area, and switch music. It is presentation behavior; it does not change the battle state.
 
@@ -78,7 +77,7 @@ The high-level exchange is:
 4. The phone sends a selected move; the host checks that the connection owns that character and dispatches it to the game.
 5. State changes are broadcast back to connected phones.
 
-PeerJS signaling helps peers find each other; gameplay messages travel over the peer connection. This is still dependent on an external signaling service and network/browser WebRTC support. Couch mode avoids this dependency.
+PeerJS signaling helps peers find each other; gameplay messages travel over the peer connection. This is still dependent on an external signaling service and network/browser WebRTC support. If phone networking is unavailable, players can still control every character from the host screen.
 
 ## Audio, art, and styles
 

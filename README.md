@@ -29,12 +29,11 @@ The app selects its screen from URL query parameters in [`src/App.tsx`](src/App.
 | URL | Screen |
 | --- | --- |
 | `/` | Host lobby: displays the room QR code and connected players |
-| `/?mode=couch` | Local couch game, controlled from the current screen |
 | `/?role=controller&room=ABCD` | Phone controller joining room `ABCD` |
 
-The host can also click **Play on This Screen** in the lobby. Players without a connected phone are controlled from the host screen. The battle controls support keyboard arrows and Enter for TV remotes.
+Players without a connected phone are controlled from the host screen. The battle controls support keyboard arrows and Enter for TV remotes.
 
-For phone testing on the same Wi-Fi, open the Vite server from the host machine's network address, not `localhost`. The host lobby also supports an `origin` query parameter for constructing a controller URL, for example `?origin=http://192.168.1.50:5173`. Phones and the host need a network path that allows WebRTC connections. The PeerJS signaling service is third-party infrastructure; couch mode does not depend on it.
+For phone testing on the same Wi-Fi, open the Vite server from the host machine's network address, not `localhost`. The host lobby also supports an `origin` query parameter for constructing a controller URL, for example `?origin=http://192.168.1.50:5173`. Phones and the host need a network path that allows WebRTC connections. The PeerJS signaling service is third-party infrastructure; if phone networking is unavailable, the battle remains playable from the host screen.
 
 ## Where to make changes
 
@@ -63,7 +62,7 @@ The reducer in [`src/engine/battleReducer.ts`](src/engine/battleReducer.ts) is t
 ### Change screens and phone networking
 
 - [`src/components/HostScreen.tsx`](src/components/HostScreen.tsx): room lobby, QR code, and host entry point.
-- [`src/components/LocalCouchScreen.tsx`](src/components/LocalCouchScreen.tsx): battle view, local controls, and TV-side game loop.
+- [`src/components/BattleScreen.tsx`](src/components/BattleScreen.tsx): battle view, host controls, and TV-side game loop.
 - [`src/components/ControllerScreen.tsx`](src/components/ControllerScreen.tsx): phone join, character selection, and move controls.
 - [`src/net/useRoomSync.ts`](src/net/useRoomSync.ts): PeerJS host/controller connections, character claims, state updates, and move messages.
 - [`src/net/room.ts`](src/net/room.ts) and [`src/types/net.ts`](src/types/net.ts): room helpers and the network message contract.

@@ -16,7 +16,7 @@ Build a comedic, 16-bit style turn-based holiday RPG boss battle web application
   5. UI components (TV Host View vs. Phone Controller View).
 
 ## Dual-View Architecture (TV Host + Phone Controller)
-Support two modes via URL query parameters (e.g., default `/` for TV Host view, `/?room=CODE&role=controller` for Phone Controller view, plus a direct "Play on This Screen" fallback mode):
+Support a host view at `/` and a phone controller view via URL query parameters (e.g., `/?room=CODE&role=controller`). Characters without a connected phone remain playable from the host screen.
 1. **TV Host View (`HostScreen`):**
    - Displays a scannable QR code (using a lightweight client library like `qrcode.react`) and short room code so phones can join quickly.
    - Shows which of the 4 players have connected, plus a "Start Battle" button (also usable via TV remote D-pad / keyboard Enter) that initializes browser audio.
@@ -39,7 +39,7 @@ Support two modes via URL query parameters (e.g., default `/` for TV Host view, 
   - Support local image imports (`src/assets/`) for character portraits and boss art (standard PNG/JPEG, `image-rendering: pixelated` option for sprites), with automatic fallback to stylized emojis/initials if an image asset is not yet provided.
 
 ## Core Gameplay Loop
-1. **Lobby / Title Screen:** Connect phones via QR/room code (or click "Local Couch Mode" to control everything on the TV), then click "Start Battle".
+1. **Lobby / Title Screen:** Optionally connect phones via QR/room code, then click "Start Battle". Characters without a connected phone are controlled from the TV.
 2. **Player Turns:** Active player picks 1 of 4 custom moves (Attack, Special, Heal/Support, Ultimate).
 3. **Feedback & Resolution:** Trigger damage/heal calculation, floating damage numbers, CSS screen-shake on big hits, SFX, and updated battle dialogue.
 4. **Boss Turn:** After the party acts, the Boss executes a randomized holiday-themed attack targeting one or all players with comedic dialogue.

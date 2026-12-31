@@ -3,7 +3,7 @@
 ## Decisions
 - Hosting: GitHub Pages, free, no backend.
 - Networking: PeerJS (WebRTC) using the public PeerJS cloud for signaling.
-- Couch Mode is the guaranteed baseline; phone controllers are an upgrade.
+- The host screen is the baseline; phone controllers are optional, and unclaimed characters remain playable from the host.
 - Use URL query params (not path routes) because GitHub Pages has no server-side routing.
 - Conservative Vite build target for older TV browsers.
 
